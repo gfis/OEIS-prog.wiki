@@ -1,5 +1,5 @@
 ==OEIS-prog==
-Programs from the '''[https://oeis.org Online Encyclopedia Of Integer Sequences (OEIS}''' founded in 1964 by N.J.A. Sloane
+Programs from the '''[https://oeis.org Online Encyclopedia Of Integer Sequences (OEIS)]''' founded in 1964 by N.J.A. Sloane
 ===Introduction===
 This repository stores copies of programs in OEIS sequence descriptions such that they can be executed in the same way as the Java programs in Sean Irvine's project '''[https://github.com/archmageirvine/joeis jOEIS]'''. The original programs in the OEIS are written in [https://pari.math.u-bordeaux.fr/ PARI/GP], [https://www.wolfram.com/raspberry-pi/ Wolfram Language] (Mathematica (&copy;)), [https://www.python.org/ Python], [https://www.gnu.org/software/mit-scheme/ MIT/GNU Scheme], [https://www.haskell.org/ Haskell], [https://julialang.org/ Julia], [https://www.gap-system.org/ GAP], [https://maxima.sourceforge.io/ Maxima] and various other languages. 
 
@@ -22,5 +22,20 @@ All programs in OEIS-prog:
 * are tested against the b-files, or at least up to a specified execution time,
 ===Example===
 For OEIS [https://oeis.org/A065048 A065048], the program is stored in a file <code>OEIS-prog/pari/a065/A065048.pari</code>:
- \\ source=[https://oeis.org/A065048 https://oeis.org/A065048] type=an offset=0 bfimax=448 timeout=4 author="Michel Marcus"
+ \\ source=[https://oeis.org/A065048 https://oeis.org/A065048] type=an offset=0 bfimax=448 timeout=4 status=pass
  a(n) = if (n==0, 1, vecmax(vector(n, k, abs(stirling(n+1, k, 1)))));
+The original OEIS program is prefixed with a header comment that contains a number of attributes necessary for the uniform execution.
+===Attributes===
+* <code>source=</code> link to the OEIS sequence description
+* <code>type=</code> a name for the type of output code to be appended to the program
+* <code>offset=</code> index of the first term to be generated
+* <code>bfimax=</code> maximum index in the b-file
+* <code>timeout=</code> number of seconds that were used to limit the execution of the program
+* <code>status=</code> either <code>pass</code> when the complete b-file was compared without deviation, or the index of the last term that was compared in the case of a timeout
+===Types===
+For the <code>type=</code> attribute, the following values are currently implemented in the case of PARI/GP:
+* <code>an</code> original program starts with "a(n) = ", "{ a(n) = ", "lista(nn) = " etc. The trailing output code is:
+ alarm(timeout, for(n=offset,+oo,print(a(n))))
+* <code>isok</code> original program starts with "isOk(n)", "is(n)" etc. The trailing output code is:
+ alarm(timeout, for(n=offset,+oo,if(isOk(n),print(n))))
+
