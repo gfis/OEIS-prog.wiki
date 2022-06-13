@@ -1,0 +1,26 @@
+==OEIS-prog==
+Programs from the '''[https://oeis.org Online Encyclopedia Of Integer Sequences (OEIS}''' founded in 1964 by N.J.A. Sloane
+===Introduction===
+This repository stores copies of programs in OEIS sequence descriptions such that they can be executed in the same way as the Java programs in Sean Irvine's project '''[https://github.com/archmageirvine/joeis jOEIS]'''. The original programs in the OEIS are written in [https://pari.math.u-bordeaux.fr/ PARI/GP], [https://www.wolfram.com/raspberry-pi/ Wolfram Language] (Mathematica (&copy;)), [https://www.python.org/ Python], [https://www.gnu.org/software/mit-scheme/ MIT/GNU Scheme], [https://www.haskell.org/ Haskell], [https://julialang.org/ Julia], [https://www.gap-system.org/ GAP], [https://maxima.sourceforge.io/ Maxima] and various other languages. 
+
+It is not always straight-forward - at least for the unexperienced user - to execute such programs:
+# The program snippets often need additional ''output code'' that displays the computed terms of the sequence under concern.
+# On the other hand, some programs contain output code, but writes a fixed number of terms, maybe to a file with a fixed name, and in various formats, for example for a b-file.
+# The programs need initial settings, for example for the precision of real numbers.
+# The results deviate from the terms of the sequence, sometimes hidden deep in the b-file.
+# The program is written for a specific (legacy) version of the language, and is not compatible with the version that the user has installed.
+# The section for one programming language in a OEIS sequence contains several different implementations.
+# One program yields the terms for several different sequences.
+# The user has no installation for this language, and/or is not willing to bother with such an installation.
+
+Issues 1-7 are addressed by this project, while issue 8 is addressed by project '''[http://teherba.org/Seqbox Seqbox]'''.
+
+''OEIS-prog'' contains a subset of the programs in the OEIS, together with a standardized set of attributes. 
+
+All programs in OEIS-prog:
+* produce the terms of a single sequence in a uniform format,
+* are tested against the b-files, or at least up to a specified execution time,
+===Example===
+For OEIS [https://oeis.org/A065048 A065048], the program is stored in a file <code>OEIS-prog/pari/a065/A065048.pari</code>:
+ \\ source=[https://oeis.org/A065048 https://oeis.org/A065048] type=an offset=0 bfimax=448 timeout=4 author="Michel Marcus"
+ a(n) = if (n==0, 1, vecmax(vector(n, k, abs(stirling(n+1, k, 1)))));
