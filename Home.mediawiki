@@ -21,17 +21,34 @@ All programs in OEIS-prog:
 * produce the terms of a single sequence in a uniform format,
 * are tested against the b-files, or at least up to a specified execution time,
 ===Example===
-For OEIS [https://oeis.org/A065048 A065048], the program is stored in a file <code>OEIS-prog/pari/a065/A065048.pari</code>:
- \\ source=[https://oeis.org/A065048 https://oeis.org/A065048] type=an offset=0 bfimax=448 timeout=4 status=pass
- a(n) = if (n==0, 1, vecmax(vector(n, k, abs(stirling(n+1, k, 1)))));
+For OEIS [https://oeis.org/A065035 A065035], the PARI program is stored in a file <code>OEIS-prog/prog/gp/a065/A065035.gp</code>:
+ \\ source=https://oeis.org/A065035 type=an offset=0 lang=pari curno=1 bfimax=12 rev=25 timeout=4
+ a(n)=if(n<1,0,a(n-1)^2+3*a(n-1)+1);
 The original OEIS program is prefixed with a header comment that contains a number of attributes necessary for the uniform execution.
 ===Attributes===
 * <code>source=</code> link to the OEIS sequence description
+* <code>lang</code> code for the language
+* <code>curno</code> 1, or when there are several versions in one language, current number of program in that language
 * <code>type=</code> a name for the type of output code to be appended to the program
+* <code>rev=</code> revision number of the OEIS description (from the JSON format) from which the program was extracted
 * <code>offset=</code> index of the first term to be generated
-* <code>bfimax=</code> maximum index in the b-file
+* <code>bfimax=</code> last index in the b-file
 * <code>timeout=</code> number of seconds that were used to limit the execution of the program
-* <code>status=</code> either <code>pass</code> when the complete b-file was compared without deviation, or the index of the last term that was compared in the case of a timeout
+* <code>status=</code> either <code>pass</code> when the complete b-file was compared without deviation (can be omitted), or the index of the last term that was compared in the case of a timeout
+=== Database table '''poeis''' ===
+ CREATE  TABLE            poeis
+    ( aseqno   VARCHAR(10) NOT NULL  -- OEIS A-number
+    , lang     VARCHAR(16)           -- = 'pari', 'gap', 'wolfram' etc.
+    , curno    INT                   -- current number in list of programs in one language
+    , type     VARCHAR(16)           -- 'an', 'isok' ... = code for the epilogue to be appended to the program snippet
+    , rev      INT                   -- revision number of the OEIS sequence
+    , timeout  VARCHAR(8)            -- default 4 
+    , offset   INT                   -- offset1, first index in b-file
+    , bfimax   INT                   -- last index in b-file
+    , status   VARCHAR(16)           -- 'pass' or the last index that was compared ok
+    , PRIMARY KEY(aseqno, lang, curno)
+    );
+
 ===Types===
 For the <code>type=</code> attribute, the following values are currently implemented in the case of PARI/GP:
 * <code>an</code> original program starts with "a(n) = ", "{ a(n) = ", "lista(nn) = " etc. The trailing output code is:
